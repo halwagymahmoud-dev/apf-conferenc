@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>APF Conference · Student Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet"></noscript>
+    <style>
+        :root {
+            --bg: #EFE8DC;
+            --sf: #F8F4EC;
+            --ink: #141C2E;
+            --mu: #6B6F78;
+            --ln: #D9CFBD;
+            --gold: #B3342C;
+            --navy: #121B2E;
+            color-scheme: light;
+            --ok: #1d7a4d;
+            --bad: #b3392f
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 15px/1.6 'DM Sans',system-ui,sans-serif
+        }
+
+        h1, h2, h3 {
+            font-family: Archivo,system-ui,sans-serif;
+            margin: 0;
+            line-height: 1.2
+        }
+
+        header.nav {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: rgba(18,27,46,.95);
+            color: #F2F4F7;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 5vw;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .logo {
+            font: 700 20px Archivo,sans-serif;
+            letter-spacing: .08em
+        }
+
+            .logo b {
+                color: #F0897A
+            }
+
+        nav button {
+            background: none;
+            border: 0;
+            color: #C5CBD4;
+            font: 500 14px 'DM Sans',sans-serif;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent
+        }
+
+            nav button.on {
+                color: #fff;
+                border-color: #F0897A
+            }
+
+        .hero {
+            background: #121B2E;
+            color: #F2F4F7;
+            padding: 64px 5vw 0;
+            text-align: left;
+            overflow: hidden
+        }
+
+            .hero small {
+                letter-spacing: .28em;
+                color: #F0897A;
+                font-weight: 600;
+                font-size: 11px
+            }
+
+            .hero h1 {
+                font-size: clamp(34px,4.6vw,56px);
+                line-height: 1.05;
+                margin: 14px 0;
+                max-width: 800px;
+                font-weight: 800
+            }
+
+                .hero h1 i {
+                    font-style: normal;
+                    color: #F0897A;
+                    font-weight: 800
+                }
+
+            .hero p {
+                max-width: 620px;
+                margin: 0 0 20px;
+                color: #D6DCE6
+            }
+
+        .meta {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: #F0897A
+        }
+
+        .mq {
+            overflow: hidden;
+            white-space: nowrap;
+            margin-top: 44px;
+            border-top: 1px solid rgba(255,255,255,.14);
+            padding: 12px 0
+        }
+
+        .mqt {
+            display: inline-block;
+            animation: mq 35s linear infinite;
+            font: 500 20px Archivo,sans-serif;
+            color: #F0897A
+        }
+
+            .mqt span {
+                margin-right: 30px
+            }
+
+                .mqt span:after {
+                    content: "✦";
+                    margin-left: 30px;
+                    font-size: 11px;
+                    opacity: .6
+                }
+
+        @keyframes mq {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        main {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 32px 5vw 60px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+            gap: 18px
+        }
+
+        .card {
+            background: var(--sf);
+            border: 1px solid var(--ln);
+            border-radius: 4px;
+            padding: 24px
+        }
+
+        .sec {
+            margin: 36px 0 16px
+        }
+
+            .sec h2 {
+                font-size: clamp(24px,4vw,36px);
+                font-weight: 800
+            }
+
+            .sec p {
+                color: var(--mu);
+                margin: 4px 0 0
+            }
+
+        label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--mu);
+            font-weight: 600;
+            margin: 16px 0 2px
+        }
+
+        input, select, textarea {
+            width: 100%;
+            border: 0;
+            border-bottom: 1.5px solid var(--ln);
+            border-radius: 0;
+            background: transparent;
+            padding: 10px 2px;
+            font: inherit;
+            font-size: 15px;
+            color: var(--ink)
+        }
+
+            input:focus, select:focus {
+                outline: 0;
+                border-bottom-color: var(--gold)
+            }
+
+            input[type=file] {
+                border: 1px dashed var(--ln);
+                border-radius: 4px;
+                padding: 10px;
+                font-size: 13px;
+                background: var(--bg)
+            }
+
+        textarea {
+            border: 1px solid var(--ln);
+            padding: 12px;
+            border-radius: 4px;
+            background: var(--bg)
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 0 16px
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #141C2E;
+            color: #fff;
+            border: 0;
+            border-radius: 2px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            font: 600 12px 'DM Sans',sans-serif;
+            padding: 13px 24px;
+            cursor: pointer
+        }
+
+            .btn.gold {
+                background: var(--gold);
+                color: #fff
+            }
+
+            .btn.ghost {
+                background: none;
+                color: var(--ink);
+                border: 1px solid var(--ln)
+            }
+
+            .btn:disabled {
+                opacity: .6;
+                cursor: not-allowed
+            }
+
+        .steps {
+            display: flex;
+            gap: 6px;
+            margin: 6px 0 22px;
+            flex-wrap: wrap
+        }
+
+            .steps span {
+                flex: 1;
+                min-width: 110px;
+                text-align: center;
+                padding: 8px;
+                border-radius: 8px;
+                background: var(--bg);
+                border: 1px solid var(--ln);
+                font-size: 12px;
+                color: var(--mu)
+            }
+
+            .steps .d {
+                background: #1F3A63;
+                color: #fff;
+                border-color: #3A5C90
+            }
+
+        .pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--bg);
+            border: 1px solid var(--ln)
+        }
+
+            .pill.ok {
+                color: var(--ok)
+            }
+
+            .pill.bad {
+                color: var(--bad)
+            }
+
+        .done-box {
+            margin: 12px 0;
+            padding: 12px 14px;
+            border-radius: 4px;
+            background: #eef8f2;
+            border: 1px solid #b7e1c8;
+            color: var(--ok);
+            font-size: 13.5px;
+            font-weight: 600
+        }
+
+        .err {
+            color: var(--bad);
+            font-size: 14px;
+            min-height: 20px;
+            margin-top: 12px;
+            font-weight: 600
+        }
+
+        .note {
+            font-size: 12.5px;
+            color: var(--mu)
+        }
+
+        .hide {
+            display: none !important
+        }
+
+        .blk {
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            gap: 4px 18px;
+            padding: 22px 0;
+            border-top: 1px solid var(--ln)
+        }
+
+            .blk:first-child {
+                border: 0;
+                padding-top: 0
+            }
+
+        .num {
+            font: 600 34px Archivo,sans-serif;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 6px
+        }
+
+        .pkg {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding: 18px 22px;
+            border-radius: 10px;
+            background: #101A2E;
+            color: #F2F4F7
+        }
+
+            .pkg small {
+                letter-spacing: .2em;
+                color: #F0897A;
+                font-weight: 600;
+                font-size: 11px
+            }
+
+            .pkg h3 {
+                color: #F2F4F7
+            }
+
+        .pp {
+            font: 700 32px Archivo,sans-serif;
+            color: #F0897A
+        }
+
+        .reg2 {
+            display: grid;
+            grid-template-columns: minmax(0,360px) 1fr;
+            gap: 28px;
+            align-items: start
+        }
+
+        @media(max-width:900px) {
+            .reg2 {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .sum div {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--ln)
+        }
+
+        .sum small {
+            display: block;
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--mu);
+            font-weight: 600
+        }
+
+        .sum b {
+            font: 500 17px Archivo,sans-serif
+        }
+
+        footer {
+            text-align: center;
+            color: var(--mu);
+            font-size: 12px;
+            padding: 26px
+        }
+
+
+        .success {
+            text-align: center;
+            padding: 40px 24px
+        }
+
+            .success .tick {
+                width: 64px;
+                height: 64px;
+                border-radius: 50%;
+                background: #eef8f2;
+                border: 2px solid #b7e1c8;
+                color: var(--ok);
+                font-size: 32px;
+                line-height: 60px;
+                margin: 0 auto 16px
+            }
+
+            .success h2 {
+                font-size: 28px;
+                font-weight: 800;
+                margin-bottom: 8px
+            }
+
+            .success p {
+                color: var(--mu);
+                max-width: 480px;
+                margin: 6px auto
+            }
+
+        .paybox {
+            margin-top: 8px;
+            padding: 14px 16px;
+            border-radius: 4px;
+            background: var(--bg);
+            border: 1px solid var(--ln);
+            font-size: 14px;
+            font-weight: 600
+        }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="logo">APF<b>·</b>CONFERENCE</div>
+    </header>
+
+    <section class="hero">
+        <small>SPE AL-AZHAR UNIVERSITY STUDENT CHAPTER PRESENTS</small>
+        <h1>Your seat at the <i>APF Conference</i> starts here.</h1>
+        <p>Fill in your details, upload your payment receipt, and submit. It takes just a few minutes.</p>
+        <p><a class="btn gold" href="#register" id="heroBtn">Reserve your seat</a></p>
+        <div class="meta"><span>Date: December 15, 2026</span><span>Venue: Holiday Inn Maadi, Cairo</span></div>
+        <div class="mq"><div class="mqt"><span>Energy</span><span>Innovation</span><span>Networking</span><span>Careers</span><span>Community</span><span>Knowledge</span><span>Leadership</span><span>Energy</span><span>Innovation</span><span>Networking</span><span>Careers</span><span>Community</span><span>Knowledge</span><span>Leadership</span></div></div>
+    </section>
+
+    <main>
+        <div class="sec" id="register"><h2>Student Registration</h2><p>Fields marked * are required. The fee is applied automatically.</p></div>
+        <div id="regWrap" class="reg2">
+            <div class="card sum">
+                <div><small>Name</small><b id="lpN">—</b></div>
+                <div><small>University</small><b id="lpU">—</b></div>
+                <div><small>Package</small><b id="lpF">—</b></div>
+            </div>
+
+            <div class="card">
+                <form id="formReg">
+                    <div class="blk">
+                        <div class="num">01</div>
+                        <div>
+                            <h3>Personal information</h3>
+                            <div class="row">
+                                <div><label>Full name *</label><input id="fName" placeholder="Ahmed Mohamed Ali"></div>
+                                <div><label>Email *</label><input id="fEmail" type="email" placeholder="name@example.com"></div>
+                                <div><label>Phone / WhatsApp *</label><input id="fPhone" placeholder="010xxxxxxxx"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blk">
+                        <div class="num">02</div>
+                        <div>
+                            <h3>Academic details</h3>
+                            <div class="row">
+                                <div>
+                                    <label>University *</label>
+                                    <select id="fUni">
+                                        <option value="">Select…</option>
+                                        <option value="az">Al-Azhar University</option>
+                                        <option value="ot">Other university</option>
+                                    </select>
+                                </div>
+                                <div id="otherUniBox" class="hide"><label>University name *</label><input id="fUniOther" placeholder="Enter university name"></div>
+                                <div><label>Faculty *</label><input id="fFac" placeholder="Engineering"></div>
+                                <div><label>Department *</label><input id="fDept" placeholder="Petroleum Engineering"></div>
+                                <div>
+                                    <label>Academic year *</label>
+                                    <select id="fYear">
+                                        <option>1st</option>
+                                        <option>2nd</option>
+                                        <option>3rd</option>
+                                        <option>4th</option>
+                                        <option>5th</option>
+                                    </select>
+                                </div>
+                                <div><label>Student ID *</label><input id="fSid" placeholder="Student ID number"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blk">
+                        <div class="num">03</div>
+                        <div>
+                            <h3>Documents</h3>
+                            <div class="row">
+                                <div><label>Personal photo *</label><input id="fPhoto" type="file" accept="image/*"></div>
+                                <div><label>Student ID card *</label><input id="fId" type="file" accept="image/*,application/pdf"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blk">
+                        <div class="num">04</div>
+                        <div>
+                            <h3>Payment</h3>
+                            <div class="paybox" id="payText"></div>
+                            <div class="row">
+                                <div><label>Payment receipt *</label><input id="fRec" type="file" accept="image/*,application/pdf"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pkgBox" class="pkg hide">
+                        <div>
+                            <small>YOUR PACKAGE</small>
+                            <h3 id="pkgTitle" style="margin:4px 0"></h3>
+                            <div class="note" style="color:#AEB6C2">Conference attendance</div>
+                        </div>
+                        <div class="pp" id="pkgFee"></div>
+                    </div>
+
+                    <div class="err" id="formErr"></div>
+                    <button type="submit" class="btn gold" id="btnSubmit" style="margin-top:10px">Submit Registration</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="doneBox" class="card success hide">
+            <div class="tick">&#10003;</div>
+            <h2>Registration received</h2>
+            <p>Thank you, <b id="doneName"></b>. Your details and payment receipt have been submitted successfully.</p>
+            <p>Your reference: <b id="doneRef"></b></p>
+            <p class="note">The organizing team will review your payment and contact you.</p>
+            <p style="margin-top:22px"><b>Join the conference WhatsApp group to stay updated:</b></p>
+            <p><a class="btn gold" id="waBtn" href="https://chat.whatsapp.com/FBQmSTXYaK3LTkqBDvBGqU?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Join WhatsApp Group</a></p>
+        </div>
+    </main>
+
+    <footer>© SPE Al-Azhar University Student Chapter · APF Conference</footer>
+
+    <script>
+        (function(){
+        var SCRIPT_URL = "https://script.google.com/macros/s/AKfycby4RRRchx5lbwX9JBDOANc1Eg2EXCPovHuJ59C-bZk51fkEQs2-cLtidsimX3bpUuJyoA/exec";
+        var PAY_TEXT = "Pay via Vodafone Cash to: 01287689210  |  Or via InstaPay to: 01026443091";
+
+        function el(id){ return document.getElementById(id); }
+
+        el("payText").textContent = PAY_TEXT;
+
+        function updateSummary(){
+        var u = el("fUni").value;
+        var fee = u === "az" ? 100 : (u === "ot" ? 150 : 0);
+        el("lpN").textContent = el("fName").value.trim() || "—";
+        el("lpU").textContent = u === "az" ? "Al-Azhar University" : (u === "ot" ? (el("fUniOther").value.trim() || "Other university") : "—");
+        el("lpF").textContent = fee ? "EGP " + fee : "—";
+        el("otherUniBox").classList.toggle("hide", u !== "ot");
+        el("pkgBox").classList.toggle("hide", !fee);
+        el("pkgTitle").textContent = u === "az" ? "Al-Azhar University Student" : "Student · Other University";
+        el("pkgFee").textContent = fee ? "EGP " + fee : "";
+        }
+
+        function readDataUrl(file){
+        return new Promise(function(resolve){
+        if(!file) return resolve("");
+        var r = new FileReader();
+        r.onload = function(){ resolve(String(r.result || "")); };
+        r.onerror = function(){ resolve(""); };
+        try { r.readAsDataURL(file); } catch(e){ resolve(""); }
+        });
+        }
+
+        function resizeImageSafe(file, maxW, maxH){
+        return new Promise(function(resolve){
+        if(!file) return resolve("");
+        var r = new FileReader();
+        r.onload = function(){
+        var raw = String(r.result || "");
+        if(!file.type || file.type.indexOf("image/") !== 0){
+        return resolve(raw);
+        }
+        var img = new Image();
+        img.onload = function(){
+        try {
+        var ratio = Math.min(maxW / img.width, maxH / img.height, 1);
+        var w = Math.max(1, Math.round(img.width * ratio));
+        var h = Math.max(1, Math.round(img.height * ratio));
+        var c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        var ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL("image/jpeg", 0.72));
+        } catch(e){
+        resolve(raw);
+        }
+        };
+        img.onerror = function(){ resolve(raw); };
+        img.src = raw;
+        };
+        r.onerror = function(){ resolve(""); };
+        try { r.readAsDataURL(file); } catch(e){ resolve(""); }
+        });
+        }
+
+        function postToScript(data){
+        return fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data)
+        });
+        }
+
+        function b64(dataUrl){
+        return dataUrl.indexOf(",") !== -1 ? dataUrl.split(",")[1] : dataUrl;
+        }
+
+        function onFormSubmit(e){
+        e.preventDefault();
+        var err = el("formErr");
+        var btn = el("btnSubmit");
+        err.textContent = "";
+
+        var name = el("fName").value.trim();
+        var email = el("fEmail").value.trim();
+        var phone = el("fPhone").value.trim();
+        var uni = el("fUni").value;
+        var uniOther = el("fUniOther").value.trim();
+        var fac = el("fFac").value.trim();
+        var dept = el("fDept").value.trim();
+        var year = el("fYear").value;
+        var sid = el("fSid").value.trim();
+        var photoInput = el("fPhoto").files[0];
+        var idInput = el("fId").files[0];
+        var recInput = el("fRec").files[0];
+
+        if(!name || !email || !phone || !uni || (uni === "ot" && !uniOther) || !fac || !dept || !sid){
+        err.textContent = "Please complete all required fields (*).";
+        return;
+        }
+        if(!photoInput || !idInput){
+        err.textContent = "Please choose both personal photo and student ID.";
+        return;
+        }
+        if(!recInput){
+        err.textContent = "Please upload your payment receipt.";
+        return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Submitting...";
+
+        var ref = "APF-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+        var uniName = uni === "az" ? "Al-Azhar University" : uniOther;
+        var fee = uni === "az" ? 100 : 150;
+
+        Promise.all([
+        resizeImageSafe(photoInput, 260, 320),
+        resizeImageSafe(idInput, 600, 800),
+        resizeImageSafe(recInput, 650, 850)
+        ]).then(function(files){
+        var photoUrl = files[0] || "";
+        var idUrl = files[1] || "";
+        var recUrl = files[2] || "";
+        var recMime = (recInput.type && recInput.type.indexOf("image/") === 0) ? "image/jpeg" : (recInput.type || "application/octet-stream");
+
+        return postToScript({
+        action: "register",
+        ref: ref,
+        name: name,
+        email: email,
+        phone: phone,
+        uni: uni,
+        uniName: uniName,
+        fac: fac,
+        dept: dept,
+        year: year,
+        sid: sid,
+        fee: fee,
+        photoBase64: b64(photoUrl),
+        photoType: "image/jpeg",
+        photoName: ref + "_photo.jpg",
+        idBase64: b64(idUrl),
+        idType: (idInput.type && idInput.type.indexOf("image/") === 0) ? "image/jpeg" : (idInput.type || "application/octet-stream"),
+        idName: ref + "_id_" + idInput.name
+        }).then(function(){
+        return postToScript({
+        action: "upload_receipt",
+        ref: ref,
+        receiptBase64: b64(recUrl),
+        receiptType: recMime,
+        receiptName: ref + "_receipt_" + recInput.name
+        });
+        }).then(function(){
+        el("regWrap").classList.add("hide");
+        document.querySelector("#register").classList.add("hide");
+        el("doneName").textContent = name.split(" ")[0];
+        el("doneRef").textContent = ref;
+        el("doneBox").classList.remove("hide");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        }).catch(function(){
+        btn.disabled = false;
+        btn.textContent = "Submit Registration";
+        err.textContent = "Could not submit. Please check your internet connection and try again.";
+        });
+        }
+
+        el("formReg").addEventListener("input", updateSummary);
+        el("formReg").addEventListener("change", updateSummary);
+        el("formReg").addEventListener("submit", onFormSubmit);
+        })();
+    </script>
+</body>
+</html>
